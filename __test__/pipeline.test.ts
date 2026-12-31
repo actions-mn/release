@@ -385,7 +385,11 @@ describe('ReleasePipeline', () => {
   it('force-replace with glob pattern matches multiple docs', async () => {
     const config = makeConfig({ forceReplace: ['cc-51*'] });
     const { deps, mockDiscover } = createMockDeps({ changedDocs: [] });
-    const docs = [makeDoc('CC 51015'), makeDoc('CC 51024'), makeDoc('CC 62001')];
+    const docs = [
+      makeDoc('CC 51015'),
+      makeDoc('CC 51024'),
+      makeDoc('CC 62001')
+    ];
 
     mockDiscover.mockResolvedValue(docs);
 

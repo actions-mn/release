@@ -156,7 +156,14 @@ export class ReleasePipeline {
       const publishResults = await mapWithConcurrency(
         changed,
         concurrency,
-        async ({ doc, tag, canonicalBase, detection, channels, isForceReplace }) => {
+        async ({
+          doc,
+          tag,
+          canonicalBase,
+          detection,
+          channels,
+          isForceReplace
+        }) => {
           const artifact = await this.deps.packager.package(doc, canonicalBase);
           const publishResult = await this.deps.publisher.publish(
             tag,

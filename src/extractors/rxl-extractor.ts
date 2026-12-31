@@ -84,7 +84,10 @@ export class RxlExtractor implements IDocumentExtractor {
 
     const outputDir = dirname(rxlPath);
     const formats = await this.detectFormats(outputDir);
-    const sourcePath = this.resolveSourcePath(outputDir, basename(rxlPath, extname(rxlPath)));
+    const sourcePath = this.resolveSourcePath(
+      outputDir,
+      basename(rxlPath, extname(rxlPath))
+    );
     const documentType = DocumentType.fromIdentifier(rawId);
     const version = DocumentVersion.from(edition, stage);
     const fileBaseName = basename(rxlPath, extname(rxlPath));
@@ -226,8 +229,8 @@ export class RxlExtractor implements IDocumentExtractor {
     }
 
     // Flat output: _site/documents/cc-10001.rxl → infer from fileBaseName
-    const endsWithDocuments = normalized.endsWith('/documents') ||
-                              normalized.endsWith('/documents/');
+    const endsWithDocuments =
+      normalized.endsWith('/documents') || normalized.endsWith('/documents/');
     if (endsWithDocuments && fileBaseName) {
       return `${fileBaseName}.adoc`;
     }
