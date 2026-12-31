@@ -5,7 +5,7 @@ on:
     inputs:
       next_version:
         description: |
-          Next version. Values: x.y.z, major, minor, patch. Defaults to patch.
+          Next version. Values: 1.x.y, minor, patch, skip. Defaults to patch.
         required: false
         default: 'patch'
   repository_dispatch:
@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
   id-token: write
 
 jobs:
@@ -20,3 +21,5 @@ jobs:
     uses: actions-mn/shared/.github/workflows/release.yml@main
     with:
       next_version: ${{ github.event.inputs.next_version || github.event.client_payload.next_version || 'patch' }}
+    secrets:
+      release_token: ${{ secrets.METANORMA_CI_PAT_TOKEN }}

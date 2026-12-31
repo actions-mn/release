@@ -3,23 +3,23 @@ name: re-tag
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: |
-          Tag to be updated or created
+      target:
+        description: 'The tag or reference to point the v1 major tag to (e.g. v1.2.3 or a commit SHA)'
         required: true
-        default: 'v1'
+      major_version:
+        description: 'The major version tag to update (only v1 is supported)'
+        required: true
+        type: choice
+        default: v1
+        options:
+          - v1
 
 permissions:
   contents: write
 
 jobs:
   retag:
-    name: Re-tag
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v6
-
-    - run: |
-        git push origin :refs/tags/${{ inputs.tag }}
-        git tag -f ${{ inputs.tag }}
-        git push origin main --tags
+    uses: actions-mn/shared/.github/workflows/update-major-version.yml@main
+    with:
+      major_version: ${{ inputs.major_version }}
+      target: ${{ inputs.target }}
