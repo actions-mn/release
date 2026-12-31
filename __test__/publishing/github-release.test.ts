@@ -317,8 +317,14 @@ describe('GitHubReleasePublisher', () => {
     const doc = makeDoc();
 
     const result = await publisher.publish(
-      tag, assetPath, hash, doc, false, undefined,
-      [Channel.public('standards')], true
+      tag,
+      assetPath,
+      hash,
+      doc,
+      false,
+      undefined,
+      [Channel.public('standards')],
+      true
     );
 
     expect(result.created).toBe(true);
